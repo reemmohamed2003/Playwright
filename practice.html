@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+</head>
+<body>
+
+    <h1>Student Registration</h1>
+
+    <form id="registrationForm">
+
+        <label for="name">Name</label>
+        <input id="name" type="text">
+
+        <br><br>
+
+        <label for="email">Email</label>
+        <input id="email" type="email">
+
+        <br><br>
+
+        <label for="country">Country</label>
+        <select id="country">
+            <option value="">Choose Country</option>
+            <option value="eg">Egypt</option>
+            <option value="us">USA</option>
+            <option value="uk">UK</option>
+        </select>
+
+        <br><br>
+
+        <label>
+            <input id="terms" type="checkbox">
+            Agree to Terms
+        </label>
+
+        <br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <h2 id="result"></h2>
+
+    <script>
+        const form = document.getElementById(
+            "registrationForm"
+        );
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById(
+                "name"
+            ).value;
+
+            const email = document.getElementById(
+                "email"
+            ).value;
+
+            const country = document.getElementById(
+                "country"
+            ).value;
+
+            const terms = document.getElementById(
+                "terms"
+            ).checked;
+
+            if (name && email && country && terms) {
+                document.getElementById("result")
+                    .textContent = `Welcome, ${name}!`;
+            } else {
+                document.getElementById("result")
+                    .textContent = "Please complete all fields";
+            }
+        });
+    </script>
+
+</body>
+</html>
